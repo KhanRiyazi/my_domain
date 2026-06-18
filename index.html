@@ -1,0 +1,1522 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rizwan Ali — Data Scientist & Educator</title>
+  <link href="https://cdn.jsdelivr.net/npm/boxicons@2.0.5/css/boxicons.min.css" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+
+  <style>
+    /* ===== TOKENS ===== */
+    :root {
+      --gold: #C9A84C;
+      --gold-light: #E8C96A;
+      --gold-dim: #7A6129;
+      --ink: #0A0A0F;
+      --ink-mid: #12121A;
+      --ink-card: #16161F;
+      --ink-border: #2A2A3A;
+      --text: #E8E4D8;
+      --text-muted: #9090A0;
+      --blue-accent: #3B5BDB;
+      --blue-light: #4F72FF;
+      --phi: 1.618;
+      --radius: 6px;
+      --transition: 0.28s cubic-bezier(.4, 0, .2, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      background: var(--ink);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* Subtle golden grid overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(201, 168, 76, .025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201, 168, 76, .025) 1px, transparent 1px);
+      background-size: 61.8px 61.8px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ===== SCROLLBAR ===== */
+    ::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--ink);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--gold-dim);
+      border-radius: 2px;
+    }
+
+    /* ===== TYPOGRAPHY ===== */
+    .cinzel {
+      font-family: 'Cinzel', serif;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .gold {
+      color: var(--gold);
+    }
+
+    .muted {
+      color: var(--text-muted);
+    }
+
+    /* ===== LAYOUT ===== */
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section {
+      padding: 100px 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .72rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .section-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.2;
+      margin-bottom: 56px;
+    }
+
+    .section-title span {
+      color: var(--gold);
+    }
+
+    /* ===== DIVIDER ===== */
+    .phi-divider {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+      margin: 0;
+    }
+
+    /* ===== NAV ===== */
+    .l-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(10, 10, 15, .85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--ink-border);
+      transition: var(--transition);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .nav__logo {
+      font-family: 'Cinzel', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--gold);
+      text-decoration: none;
+      letter-spacing: .06em;
+    }
+
+    .nav__logo span {
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .nav__list {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav__link {
+      font-size: .85rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-decoration: none;
+      letter-spacing: .04em;
+      transition: color var(--transition);
+      position: relative;
+    }
+
+    .nav__link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--gold);
+      transition: width var(--transition);
+    }
+
+    .nav__link:hover,
+    .nav__link.active-link {
+      color: var(--gold);
+    }
+
+    .nav__link:hover::after,
+    .nav__link.active-link::after {
+      width: 100%;
+    }
+
+    .nav__toggle {
+      display: none;
+      cursor: pointer;
+      color: var(--text);
+      font-size: 1.5rem;
+    }
+
+    /* ===== HERO ===== */
+    .home {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 60px;
+      padding-top: 64px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .home__data {
+      padding-top: 40px;
+    }
+
+    .home__eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .75rem;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .home__eyebrow::before {
+      content: '';
+      width: 36px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .home__title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 700;
+      line-height: 1.12;
+      margin-bottom: 24px;
+      color: var(--text);
+    }
+
+    .home__title .accent {
+      color: var(--gold);
+    }
+
+    .home__subtitle {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 460px;
+      margin-bottom: 40px;
+      line-height: 1.75;
+    }
+
+    .home__subtitle strong {
+      color: var(--text);
+    }
+
+    /* CTA + popup */
+    .home__cta-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: var(--radius);
+      font-size: .88rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: var(--transition);
+      border: none;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: var(--ink);
+    }
+
+    .btn-gold:hover {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(201, 168, 76, .3);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--ink-border);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* Quick links popup */
+    .quick-wrap {
+      position: relative;
+      display: inline-block;
+    }
+
+    #quickLinks {
+      display: none;
+      position: absolute;
+      top: 120%;
+      left: 0;
+      background: var(--ink-card);
+      border: 1px solid var(--ink-border);
+      border-radius: 12px;
+      padding: 10px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      width: 200px;
+      z-index: 999;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, .5);
+    }
+
+    #quickLinks a {
+      padding: 10px 8px;
+      background: var(--ink-mid);
+      border-radius: 8px;
+      text-align: center;
+      font-size: 11px;
+      text-decoration: none;
+      color: var(--text);
+      transition: var(--transition);
+      border: 1px solid transparent;
+    }
+
+    #quickLinks a:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* Social icons */
+    .home__social {
+      display: flex;
+      gap: 16px;
+    }
+
+    .home__social-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--ink-border);
+      border-radius: 50%;
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .home__social-icon:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    /* Hero visual */
+    .home__visual {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .phi-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(201, 168, 76, .15);
+    }
+
+    .phi-ring:nth-child(1) {
+      width: 380px;
+      height: 380px;
+      animation: spin 40s linear infinite;
+    }
+
+    .phi-ring:nth-child(2) {
+      width: 300px;
+      height: 300px;
+      animation: spin 28s linear infinite reverse;
+    }
+
+    .phi-ring:nth-child(3) {
+      width: 220px;
+      height: 220px;
+      border-color: rgba(201, 168, 76, .25);
+    }
+
+    .phi-ring:nth-child(1)::after {
+      content: '';
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      width: 8px;
+      height: 8px;
+      background: var(--gold);
+      border-radius: 50%;
+      transform: translateX(-50%);
+      box-shadow: 0 0 12px var(--gold);
+    }
+
+    .phi-ring:nth-child(2)::after {
+      content: '';
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      width: 5px;
+      height: 5px;
+      background: var(--blue-light);
+      border-radius: 50%;
+      box-shadow: 0 0 10px var(--blue-light);
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .home__blob-wrap {
+      position: relative;
+      z-index: 2;
+      width: 240px;
+      height: 280px;
+    }
+
+    .home__blob {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 0 32px rgba(201, 168, 76, .2));
+    }
+
+    .home__blob path:first-child {
+      fill: var(--ink-card);
+    }
+
+    .home__blob path:last-child {
+      fill: var(--gold-dim);
+      opacity: .35;
+    }
+
+    .home__blob-img {
+      width: 240px;
+      height: 260px;
+      object-fit: cover;
+    }
+
+    /* Stats row */
+    .home__stats {
+      display: flex;
+      gap: 32px;
+      margin-top: 40px;
+      padding-top: 32px;
+      border-top: 1px solid var(--ink-border);
+    }
+
+    .stat-item {
+      text-align: left;
+    }
+
+    .stat-num {
+      font-family: 'Cinzel', serif;
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: .72rem;
+      color: var(--text-muted);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    /* ===== ABOUT ===== */
+    .about__grid {
+      display: grid;
+      grid-template-columns: 1fr 1.618fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .about__img-wrap {
+      position: relative;
+    }
+
+    .about__img-wrap::before {
+      content: '';
+      position: absolute;
+      inset: -10px -10px 10px 10px;
+      border: 1px solid var(--gold-dim);
+      border-radius: var(--radius);
+      z-index: 0;
+    }
+
+    .about__img {
+      width: 100%;
+      border-radius: var(--radius);
+      position: relative;
+      z-index: 1;
+      filter: grayscale(20%) contrast(1.05);
+    }
+
+    .about__text {
+      font-size: 1.02rem;
+      color: var(--text-muted);
+      line-height: 1.85;
+      margin-bottom: 24px;
+    }
+
+    .about__text strong {
+      color: var(--text);
+    }
+
+    .about__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .72rem;
+      padding: 5px 12px;
+      border-radius: 4px;
+      border: 1px solid var(--ink-border);
+      color: var(--text-muted);
+      letter-spacing: .05em;
+    }
+
+    .tag.gold {
+      border-color: var(--gold-dim);
+      color: var(--gold);
+      background: rgba(201, 168, 76, .06);
+    }
+
+    /* ===== SKILLS ===== */
+    .skills__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    .skills__item {
+      margin-bottom: 28px;
+    }
+
+    .skills__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .skills__name-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: .9rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .skills__name-row i {
+      color: var(--gold);
+      font-size: 1.1rem;
+    }
+
+    .skills__pct {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .75rem;
+      color: var(--gold);
+    }
+
+    .skills__track {
+      height: 4px;
+      background: var(--ink-border);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .skills__fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold-dim), var(--gold));
+      border-radius: 2px;
+      transform-origin: left;
+      animation: fillBar 1.2s cubic-bezier(.4, 0, .2, 1) both;
+      animation-play-state: paused;
+    }
+
+    .skills__fill.animated {
+      animation-play-state: running;
+    }
+
+    @keyframes fillBar {
+      from {
+        width: 0;
+      }
+    }
+
+    .skills__img-wrap {
+      position: relative;
+    }
+
+    .skills__img-wrap img {
+      width: 100%;
+      border-radius: var(--radius);
+      border: 1px solid var(--ink-border);
+    }
+
+    /* Notebook card (Data Scientist Notebook section) */
+    .notebook {
+      background: var(--ink-card);
+      border: 1px solid var(--ink-border);
+      border-radius: 10px;
+      padding: 28px 32px;
+      margin-bottom: 28px;
+      position: relative;
+    }
+
+    .notebook::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 20%;
+      bottom: 20%;
+      width: 3px;
+      background: linear-gradient(180deg, transparent, var(--gold), transparent);
+      border-radius: 0 2px 2px 0;
+    }
+
+    .notebook__title {
+      font-family: 'Cinzel', serif;
+      font-size: 1rem;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .notebook__desc {
+      font-size: .88rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    /* ===== WORK ===== */
+    .work__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .work__item {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--ink-border);
+      background: var(--ink-card);
+      transition: var(--transition);
+      display: block;
+      aspect-ratio: 16/10;
+    }
+
+    .work__item:hover {
+      border-color: var(--gold-dim);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, .4);
+    }
+
+    .work__item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform var(--transition);
+      filter: grayscale(10%);
+    }
+
+    .work__item:hover img {
+      transform: scale(1.04);
+      filter: none;
+    }
+
+    .work__overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(0, 0, 0, .75));
+      opacity: 0;
+      transition: var(--transition);
+      display: flex;
+      align-items: flex-end;
+      padding: 12px;
+    }
+
+    .work__item:hover .work__overlay {
+      opacity: 1;
+    }
+
+    .work__overlay-text {
+      font-size: .75rem;
+      color: var(--gold);
+      font-family: 'JetBrains Mono', monospace;
+      letter-spacing: .06em;
+    }
+
+    /* Work filter tabs */
+    .work__tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+
+    .work__tab {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .72rem;
+      letter-spacing: .1em;
+      padding: 7px 16px;
+      border-radius: 4px;
+      border: 1px solid var(--ink-border);
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .work__tab.active,
+    .work__tab:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(201, 168, 76, .06);
+    }
+
+    /* ===== CONTACT ===== */
+    .contact__grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    .contact__video-wrap {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--ink-border);
+      aspect-ratio: 16/9;
+    }
+
+    .contact__iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .contact__video-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .72rem;
+      color: var(--gold);
+      margin-top: 12px;
+      letter-spacing: .1em;
+    }
+
+    .contact__video-desc {
+      font-size: .88rem;
+      color: var(--text-muted);
+      line-height: 1.75;
+      margin-top: 12px;
+    }
+
+    .contact__form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .contact__input {
+      background: var(--ink-card);
+      border: 1px solid var(--ink-border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      color: var(--text);
+      font-size: .9rem;
+      font-family: 'Inter', sans-serif;
+      transition: border-color var(--transition);
+      outline: none;
+      resize: none;
+    }
+
+    .contact__input:focus {
+      border-color: var(--gold);
+    }
+
+    .contact__input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .contact__btn {
+      align-self: flex-start;
+      font-family: 'Inter', sans-serif;
+      font-size: .88rem;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: var(--ink-mid);
+      border-top: 1px solid var(--ink-border);
+      padding: 56px 0 32px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer__inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .footer__logo {
+      font-family: 'Cinzel', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    .footer__sub {
+      font-size: .82rem;
+      color: var(--text-muted);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .footer__social {
+      display: flex;
+      gap: 14px;
+    }
+
+    .footer__social-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--ink-border);
+      border-radius: 50%;
+      color: var(--text-muted);
+      font-size: 1rem;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .footer__social-icon:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .footer__copy {
+      font-size: .75rem;
+      color: var(--text-muted);
+      opacity: .6;
+    }
+
+    .footer__phi {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .65rem;
+      color: var(--gold-dim);
+      letter-spacing: .12em;
+    }
+
+    /* ===== MOBILE ===== */
+    @media (max-width: 768px) {
+      .nav__menu {
+        display: none;
+        position: absolute;
+        top: 64px;
+        left: 0;
+        right: 0;
+        background: var(--ink-mid);
+        padding: 20px 24px;
+        border-bottom: 1px solid var(--ink-border);
+      }
+
+      .nav__menu.show {
+        display: block;
+      }
+
+      .nav__list {
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .nav__toggle {
+        display: block;
+      }
+
+      .home {
+        grid-template-columns: 1fr;
+        padding-top: 80px;
+      }
+
+      .home__visual {
+        display: none;
+      }
+
+      .home__stats {
+        flex-wrap: wrap;
+        gap: 20px;
+      }
+
+      .about__grid,
+      .skills__grid,
+      .contact__grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about__img-wrap {
+        max-width: 300px;
+      }
+
+      .work__grid {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      }
+    }
+
+    /* ===== REVEAL ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="l-header">
+    <nav class="nav">
+      <a href="#home" class="nav__logo">Rizwan Ali <span>/ Da Vinci Resolution</span></a>
+      <div class="nav__menu" id="nav-menu">
+        <ul class="nav__list">
+          <li><a href="#home" class="nav__link active-link">Home</a></li>
+          <li><a href="#about" class="nav__link">About</a></li>
+          <li><a href="#skills" class="nav__link">Skills</a></li>
+          <li><a href="#notebook" class="nav__link">Notebook</a></li>
+          <li><a href="#work" class="nav__link">Work</a></li>
+          <li><a href="#contact" class="nav__link">Contact</a></li>
+        </ul>
+      </div>
+      <div class="nav__toggle" id="nav-toggle"><i class='bx bx-menu'></i></div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== HERO ===== -->
+    <section class="home container" id="home">
+      <div class="home__data reveal">
+        <span class="home__eyebrow">φ = 1.618 · Da Vinci Resolution</span>
+        <h1 class="home__title">
+          Data Science<br>
+          <span class="accent">Meets Art.</span><br>
+          I'm Rizwan Ali.
+        </h1>
+        <p class="home__subtitle">
+          <strong>Data Scientist · Python Developer · Mathematics Educator.</strong><br>
+          I turn raw data into intelligent systems and teach the logic behind them —
+          where Da Vinci's precision meets modern machine learning.
+        </p>
+
+        <div class="home__cta-row">
+          <a href="#work" class="btn btn-gold">🧠 View My Work</a>
+          <div class="quick-wrap">
+            <button class="btn btn-ghost"
+              onclick="let b=document.getElementById('quickLinks'); b.style.display=b.style.display==='grid'?'none':'grid'">🚀
+              DS Hub ▾</button>
+            <div id="quickLinks">
+              <a href="https://khanriyazi.github.io/data-science-syllabus/">💼<br>DS Hub</a>
+              <a href="https://data.affiliatemath.xyz/">🔥<br>Service</a>
+              <a href="https://khanriyazi.github.io/Data-mining/">🎥<br>Mining</a>
+              <a href="https://khanriyazi.github.io/Data-Mining2/">⚡<br>Mining2</a>
+            </div>
+          </div>
+          <a href="#contact" class="btn btn-ghost">✉ Contact</a>
+        </div>
+
+        <div class="home__social">
+          <a href="https://www.linkedin.com/in/rizwan-ali-389660156/" target="_blank" class="home__social-icon"><i
+              class='bx bxl-linkedin'></i></a>
+          <a href="https://x.com/RizwanA96852028" target="_blank" class="home__social-icon"><i
+              class='bx bxl-twitter'></i></a>
+          <a href="https://github.com/KhanRiyazi" target="_blank" class="home__social-icon"><i
+              class='bx bxl-github'></i></a>
+          <a href="https://www.youtube.com/@ThisOne-007" target="_blank" class="home__social-icon"><i
+              class='bx bxl-youtube'></i></a>
+          <a href="https://www.behance.net/rizwanali3251" target="_blank" class="home__social-icon"><i
+              class='bx bxl-behance'></i></a>
+          <a href="https://dribbble.com/khanRiyazi" target="_blank" class="home__social-icon"><i
+              class='bx bxl-dribbble'></i></a>
+        </div>
+
+        <div class="home__stats">
+          <div class="stat-item">
+            <div class="stat-num">300+</div>
+            <div class="stat-label">GitHub Repos</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">850+</div>
+            <div class="stat-label">Digital Assets</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">5 Yrs</div>
+            <div class="stat-label">Math Teaching</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">29+</div>
+            <div class="stat-label">Live Projects</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="home__visual">
+        <div class="phi-ring"></div>
+        <div class="phi-ring"></div>
+        <div class="phi-ring"></div>
+        <div class="home__blob-wrap">
+          <svg class="home__blob" viewBox="0 0 479 467" xmlns="http://www.w3.org/2000/svg"
+            xmlns:xlink="http://www.w3.org/1999/xlink">
+            <mask id="mask0" mask-type="alpha">
+              <path
+                d="M9.19024 145.964C34.0253 76.5814 114.865 54.7299 184.111 29.4823C245.804 6.98884 311.86 -14.9503 370.735 14.143C431.207 44.026 467.948 107.508 477.191 174.311C485.897 237.229 454.931 294.377 416.506 344.954C373.74 401.245 326.068 462.801 255.442 466.189C179.416 469.835 111.552 422.137 65.1576 361.805C17.4835 299.81 -17.1617 219.583 9.19024 145.964Z" />
+            </mask>
+            <g mask="url(#mask0)">
+              <path
+                d="M9.19024 145.964C34.0253 76.5814 114.865 54.7299 184.111 29.4823C245.804 6.98884 311.86 -14.9503 370.735 14.143C431.207 44.026 467.948 107.508 477.191 174.311C485.897 237.229 454.931 294.377 416.506 344.954C373.74 401.245 326.068 462.801 255.442 466.189C179.416 469.835 111.552 422.137 65.1576 361.805C17.4835 299.81 -17.1617 219.583 9.19024 145.964Z" />
+              <image class="home__blob-img" x="80" y="50" href="./imgs/1me.png" />
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <div class="phi-divider"></div>
+
+    <!-- ===== ABOUT ===== -->
+    <section class="section" id="about">
+      <div class="container">
+        <span class="section-label">About Me</span>
+        <h2 class="section-title">The <span>Da Vinci</span> Approach</h2>
+        <div class="about__grid">
+          <div class="about__img-wrap reveal">
+            <img src="./imgs/Rizwan.png" alt="Rizwan Ali" class="about__img" />
+          </div>
+          <div class="reveal">
+            <p class="about__text">
+              I'm <strong>Rizwan Ali</strong> — a <strong>Data Scientist, Python Developer, and Freelance
+                Consultant</strong>
+              operating under the brand <strong>Da Vinci Resolution</strong> at affiliatemath.xyz.
+            </p>
+            <p class="about__text">
+              With <strong>5 years of mathematics teaching</strong> and <strong>3 years as a CS/STEM trainer</strong>,
+              I bridge the gap between academic rigour and industry practice. I build intelligent systems powered by
+              <strong>Machine Learning, FastAPI, and automation</strong>, and teach data science across Preply, Wyzant,
+              Outschool, and Tutor.com.
+            </p>
+            <p class="about__text">
+              My philosophy: every system — from the Fibonacci spiral to a neural network — obeys a deeper pattern.
+              Find the pattern, and the solution becomes elegant.
+            </p>
+            <div class="about__tags">
+              <span class="tag gold">φ = 1.618</span>
+              <span class="tag">Machine Learning</span>
+              <span class="tag">FastAPI</span>
+              <span class="tag">Data Analytics</span>
+              <span class="tag">Graphic Design</span>
+              <span class="tag">Mathematics</span>
+              <span class="tag">TensorFlow</span>
+              <span class="tag">Power BI</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="phi-divider"></div>
+
+    <!-- ===== SKILLS ===== -->
+    <section class="section" id="skills">
+      <div class="container">
+        <span class="section-label">Technical Expertise</span>
+        <h2 class="section-title">Skills &amp; <span>Stack</span></h2>
+        <div class="skills__grid">
+          <div class="reveal" id="skills-bars">
+            <div class="skills__item">
+              <div class="skills__head">
+                <span class="skills__name-row"><i class='bx bxl-html5'></i> HTML / CSS / JS</span>
+                <span class="skills__pct">90%</span>
+              </div>
+              <div class="skills__track">
+                <div class="skills__fill" style="width:90%"></div>
+              </div>
+            </div>
+            <div class="skills__item">
+              <div class="skills__head">
+                <span class="skills__name-row"><i class='bx bxl-python'></i> Python & Automation</span>
+                <span class="skills__pct">95%</span>
+              </div>
+              <div class="skills__track">
+                <div class="skills__fill" style="width:95%"></div>
+              </div>
+            </div>
+            <div class="skills__item">
+              <div class="skills__head">
+                <span class="skills__name-row"><i class='bx bx-data'></i> Data Science / ML</span>
+                <span class="skills__pct">88%</span>
+              </div>
+              <div class="skills__track">
+                <div class="skills__fill" style="width:88%"></div>
+              </div>
+            </div>
+            <div class="skills__item">
+              <div class="skills__head">
+                <span class="skills__name-row"><i class='bx bxl-django'></i> FastAPI Development</span>
+                <span class="skills__pct">85%</span>
+              </div>
+              <div class="skills__track">
+                <div class="skills__fill" style="width:85%"></div>
+              </div>
+            </div>
+            <div class="skills__item">
+              <div class="skills__head">
+                <span class="skills__name-row"><i class='bx bxs-paint'></i> Graphic Design / UI-UX</span>
+                <span class="skills__pct">90%</span>
+              </div>
+              <div class="skills__track">
+                <div class="skills__fill" style="width:90%"></div>
+              </div>
+            </div>
+            <div class="skills__item">
+              <div class="skills__head">
+                <span class="skills__name-row"><i class='bx bx-brain'></i> Problem Solving</span>
+                <span class="skills__pct">95%</span>
+              </div>
+              <div class="skills__track">
+                <div class="skills__fill" style="width:95%"></div>
+              </div>
+            </div>
+          </div>
+          <div class="skills__img-wrap reveal">
+            <img src="./imgs/data1.png" alt="Skills Visual" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="phi-divider"></div>
+
+    <!-- ===== DATA SCIENTIST NOTEBOOK ===== -->
+    <section class="section" id="notebook">
+      <div class="container">
+        <span class="section-label">Data Scientist's Notebook</span>
+        <h2 class="section-title">Knowledge <span>Hub</span></h2>
+
+        <div class="notebook reveal">
+          <div class="notebook__title">📐 22-Topic Data Science Roadmap</div>
+          <div class="notebook__desc">
+            A structured learning path from Python fundamentals through to deep learning and MLOps deployment —
+            mapped to industry certifications (Google, IBM, Andrew Ng, TensorFlow, AWS, Kaggle, HuggingFace).
+            Each topic links to official documentation and curated practice datasets.
+          </div>
+        </div>
+
+        <div class="notebook reveal">
+          <div class="notebook__title">💼 Digital Asset Portfolio · 850+ Assets</div>
+          <div class="notebook__desc">
+            300+ GitHub repositories · 200+ Canva templates · 500+ blog posts · 29+ deployed GitHub Pages projects.
+            Browse by category with income potential ratings and platform links — all indexed and searchable.
+          </div>
+        </div>
+
+        <div class="notebook reveal">
+          <div class="notebook__title">🎯 Interview Prep Hub</div>
+          <div class="notebook__desc">
+            Tiered Q&amp;A bank organised by salary range — from ₹4 LPA to ₹40+ LPA — covering
+            Statistics, SQL, Python, ML Algorithms, System Design, and Behavioural rounds.
+            Includes real question patterns from top Indian and international tech companies.
+          </div>
+        </div>
+
+        <div class="notebook reveal">
+          <div class="notebook__title">💰 Income Stream Calculator</div>
+          <div class="notebook__desc">
+            Track and project earnings across 9 income streams: tutoring platforms (Preply, Wyzant, Tutor.com),
+            freelance projects, Canva template sales, GitHub sponsorships, YouTube monetisation,
+            data science consulting, and blog affiliate revenue.
+          </div>
+        </div>
+
+        <div style="margin-top:32px;" class="reveal">
+          <a href="https://khanriyazi.github.io/data-science-syllabus/" target="_blank" class="btn btn-gold">Open Full
+            Notebook →</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="phi-divider"></div>
+
+    <!-- ===== WORK ===== -->
+    <section class="section" id="work">
+      <div class="container">
+        <span class="section-label">Portfolio</span>
+        <h2 class="section-title">Selected <span>Work</span></h2>
+
+        <div class="work__tabs">
+          <button class="work__tab active" data-filter="all">All</button>
+          <button class="work__tab" data-filter="ds">Data Science</button>
+          <button class="work__tab" data-filter="design">Design</button>
+          <button class="work__tab" data-filter="dev">Development</button>
+        </div>
+
+        <div class="work__grid">
+          <a href="https://khanriyazi.github.io/Data-Science-Resolution/" class="work__item reveal" data-cat="ds">
+            <img src="assets/img/golden_ratio.jpg" alt="Data Science Resolution" loading="lazy">
+            <div class="work__overlay"><span class="work__overlay-text">↗ Data Science Resolution</span></div>
+          </a>
+          <a href="https://khanriyazi.github.io/Data-Service/" class="work__item reveal" data-cat="ds">
+            <img src="assets/img/DS.jpg" alt="DS Service" loading="lazy">
+            <div class="work__overlay"><span class="work__overlay-text">↗ DS Service</span></div>
+          </a>
+          <a href="./pages/RMF.html" class="work__item reveal" data-cat="ds">
+            <img src="assets/img/RMF.jpg" alt="RMF" loading="lazy">
+            <div class="work__overlay"><span class="work__overlay-text">↗ RMF Analysis</span></div>
+          </a>
+          <a href="https://khanriyazi.github.io/GHCR/" class="work__item reveal" data-cat="dev">
+            <img src="assets/img/GHCR.jpg" alt="GHCR" loading="lazy">
+            <div class="work__overlay"><span class="work__overlay-text">↗ GHCR</span></div>
+          </a>
+          <a href="https://khanriyazi.github.io/Link-Project/" class="work__item reveal" data-cat="dev">
+            <img src="assets/img/01_port.jpg" alt="Link Project" loading="lazy">
+            <div class="work__overlay"><span class="work__overlay-text">↗ Link Project</span></div>
+          </a>
+          <a href="https://khanriyazi.github.io/Leraning_environment/" class="work__item reveal" data-cat="dev">
+            <img src="assets/img/learning_env2.jpg" alt="Learning Environment" loading="lazy">
+            <div class="work__overlay"><span class="work__overlay-text">↗ Learning Environment</span></div>
+          </a>
+          <a href="./pages/Bidding.html" class="work__item reveal" data-cat="dev">
+            <img src="assets/img/bidding.jpg" alt="Bidding" loading="lazy">
+            <div class="work__overlay"><span class="work__overlay-text">↗ Bidding Hub</span></div>
+          </a>
+          <a href="https://khanriyazi.github.io/fastAPI_LMS/" class="work__item reveal" data-cat="dev">
+            <img src="assets/img/fastAPI_lms.jpg" alt="FastAPI LMS" loading="lazy">
+            <div class="work__overlay"><span class="work__overlay-text">↗ FastAPI LMS</span></div>
+          </a>
+          <a href="./pages/python.html" class="work__item reveal" data-cat="dev">
+            <img src="assets/img/PEP.jpg" alt="Python" loading="lazy">
+            <div class="work__overlay"><span class="work__overlay-text">↗ Python Env</span></div>
+          </a>
+          <a href="https://khanriyazi.github.io/Graphic-Designer/" class="work__item reveal" data-cat="design">
+            <img src="assets/img/Graphic-Design.jpg" alt="Graphic Design" loading="lazy">
+            <div class="work__overlay"><span class="work__overlay-text">↗ Graphic Design</span></div>
+          </a>
+          <a href="https://khanriyazi.github.io/Workshop/" class="work__item reveal" data-cat="design">
+            <img src="assets/img/Alig.jpg" alt="Workshop" loading="lazy">
+            <div class="work__overlay"><span class="work__overlay-text">↗ Workshop</span></div>
+          </a>
+          <a href="https://khanriyazi.github.io/Link_Dashbord/" class="work__item reveal" data-cat="dev">
+            <img src="assets/img/linkmang.jpg" alt="Link Dashboard" loading="lazy">
+            <div class="work__overlay"><span class="work__overlay-text">↗ Link Dashboard</span></div>
+          </a>
+          <a href="./pages/uno.html" class="work__item reveal" data-cat="design">
+            <img src="assets/img/uno2.jpg" alt="Uno" loading="lazy">
+            <div class="work__overlay"><span class="work__overlay-text">↗ Uno</span></div>
+          </a>
+          <a href="./pages/money.html" class="work__item reveal" data-cat="ds">
+            <img src="assets/img/money.jpg" alt="Money" loading="lazy">
+            <div class="work__overlay"><span class="work__overlay-text">↗ Money Hub</span></div>
+          </a>
+          <a href="./Portfolios/Freelance-Web-Developer-Portfolio-Template/index.html" class="work__item reveal"
+            data-cat="design">
+            <img src="assets/img/freeimg.jpg" alt="Freelance Portfolio" loading="lazy">
+            <div class="work__overlay"><span class="work__overlay-text">↗ Freelance Portfolio</span></div>
+          </a>
+          <a href="./Portfolios/online-Education/index.html" class="work__item reveal" data-cat="dev">
+            <img src="assets/img/schoolimg.jpg" alt="Online Education" loading="lazy">
+            <div class="work__overlay"><span class="work__overlay-text">↗ Online Education</span></div>
+          </a>
+          <a href="https://khanriyazi.github.io/DE-Portfolio/" class="work__item reveal" data-cat="design">
+            <img src="assets/img/freelancerimg.jpg" alt="DE Portfolio" loading="lazy">
+            <div class="work__overlay"><span class="work__overlay-text">↗ DE Portfolio</span></div>
+          </a>
+          <a href="https://khanriyazi.github.io/Design-thinking/" class="work__item reveal" data-cat="design">
+            <img src="assets/img/02-port.jpg" alt="Design Thinking" loading="lazy">
+            <div class="work__overlay"><span class="work__overlay-text">↗ Design Thinking</span></div>
+          </a>
+          <a href="./Portfolios/creative_website/index.html" class="work__item reveal" data-cat="design">
+            <img src="assets/img/creativeimg.jpg" alt="Creative Website" loading="lazy">
+            <div class="work__overlay"><span class="work__overlay-text">↗ Creative Website</span></div>
+          </a>
+          <a href="./Portfolios/Task-1/index.html" class="work__item reveal" data-cat="design">
+            <img src="assets/img/officeimg.jpg" alt="Office" loading="lazy">
+            <div class="work__overlay"><span class="work__overlay-text">↗ Office Task</span></div>
+          </a>
+          <a href="https://khanriyazi.github.io/Design-Book/" class="work__item reveal" data-cat="design">
+            <img src="assets/img/Design_book.jpg" alt="Design Book" loading="lazy">
+            <div class="work__overlay"><span class="work__overlay-text">↗ Design Book</span></div>
+          </a>
+          <a href="https://khanriyazi.github.io/AI-touch/" class="work__item reveal" data-cat="ds">
+            <img src="assets/img/04-port.jpg" alt="AI Touch" loading="lazy">
+            <div class="work__overlay"><span class="work__overlay-text">↗ AI Touch</span></div>
+          </a>
+          <a href="https://khanriyazi.github.io/Affiliate_marketing/" class="work__item reveal" data-cat="dev">
+            <img src="assets/img/03-port.jpg" alt="Affiliate" loading="lazy">
+            <div class="work__overlay"><span class="work__overlay-text">↗ Affiliate Marketing</span></div>
+          </a>
+          <a href="https://khanriyazi.github.io/touch-to-earn/" class="work__item reveal" data-cat="dev">
+            <img src="assets/img/07-touch to learn.jpg" alt="Touch to Earn" loading="lazy">
+            <div class="work__overlay"><span class="work__overlay-text">↗ Touch to Earn</span></div>
+          </a>
+          <a href="https://khanriyazi.github.io/me/pages/ai_index.html" class="work__item reveal" data-cat="ds">
+            <img src="assets/img/7img.jpg" alt="AI Index" loading="lazy">
+            <div class="work__overlay"><span class="work__overlay-text">↗ AI Index</span></div>
+          </a>
+          <a href="https://khanriyazi.github.io/me/pages/IT.html" class="work__item reveal" data-cat="dev">
+            <img src="assets/img/8img.jpg" alt="IT" loading="lazy">
+            <div class="work__overlay"><span class="work__overlay-text">↗ IT Hub</span></div>
+          </a>
+          <a href="https://khanriyazi.github.io/me/pages/assets.html" class="work__item reveal" data-cat="ds">
+            <img src="assets/img/9img.jpg" alt="Assets" loading="lazy">
+            <div class="work__overlay"><span class="work__overlay-text">↗ Assets Hub</span></div>
+          </a>
+          <a href="https://khanriyazi.github.io/me/" class="work__item reveal" data-cat="design">
+            <img src="assets/img/10img.jpg" alt="Me" loading="lazy">
+            <div class="work__overlay"><span class="work__overlay-text">↗ Me Portfolio</span></div>
+          </a>
+          <a href="./pages/pytorch.html" class="work__item reveal" data-cat="ds">
+            <img src="assets/img/pytorch.jpg" alt="PyTorch" loading="lazy">
+            <div class="work__overlay"><span class="work__overlay-text">↗ PyTorch</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="phi-divider"></div>
+
+    <!-- ===== CONTACT ===== -->
+    <section class="section" id="contact">
+      <div class="container">
+        <span class="section-label">Get In Touch</span>
+        <h2 class="section-title">Let's <span>Connect</span></h2>
+        <div class="contact__grid">
+          <div class="reveal">
+            <div class="contact__video-wrap">
+              <iframe class="contact__iframe" src="https://www.youtube.com/embed/AgElOQfhu0Y?si=yUdrFUh8nQ0EchzM"
+                title="Vedic Mathematics" allowfullscreen></iframe>
+            </div>
+            <p class="contact__video-label">▶ Vedic Mathematics</p>
+            <p class="contact__video-desc">
+              Vedic methods break complex problems into elegant mental steps — the same philosophy I bring to data
+              science:
+              find the underlying pattern and the solution becomes simple.
+              With practice, these techniques build sharper thinking, faster intuition, and real confidence.
+            </p>
+          </div>
+          <form action="mailto:mailthecodecity@gmail.com" class="contact__form reveal">
+            <input type="text" placeholder="Your Name" class="contact__input" />
+            <input type="email" placeholder="Your Email" class="contact__input" />
+            <textarea rows="8" placeholder="Your Message" class="contact__input"></textarea>
+            <button type="submit" class="btn btn-gold contact__btn">Send Message →</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <a href="#home" class="footer__logo">Rizwan Ali</a>
+      <span class="footer__sub">Da Vinci Resolution · affiliatemath.xyz</span>
+      <div class="footer__social">
+        <a href="https://www.youtube.com/@ThisOne-007" target="_blank" class="footer__social-icon"><i
+            class='bx bxl-youtube'></i></a>
+        <a href="https://github.com/KhanRiyazi" target="_blank" class="footer__social-icon"><i
+            class='bx bxl-github'></i></a>
+        <a href="https://www.linkedin.com/in/rizwan-ali-389660156/" target="_blank" class="footer__social-icon"><i
+            class='bx bxl-linkedin'></i></a>
+        <a href="https://x.com/RizwanA96852028" target="_blank" class="footer__social-icon"><i
+            class='bx bxl-twitter'></i></a>
+        <a href="https://www.facebook.com/profile.php?id=100015139065588" target="_blank" class="footer__social-icon"><i
+            class='bx bxl-facebook'></i></a>
+        <a href="https://www.behance.net/rizwanali3251" target="_blank" class="footer__social-icon"><i
+            class='bx bxl-behance'></i></a>
+        <a href="https://dribbble.com/khanRiyazi" target="_blank" class="footer__social-icon"><i
+            class='bx bxl-dribbble'></i></a>
+      </div>
+      <span class="footer__phi">φ = 1.618 · Golden Ratio Design System</span>
+      <p class="footer__copy">© 2025 Rizwan Ali · Da Vinci Resolution. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/scrollreveal"></script>
+  <script>
+    /* ===== NAV TOGGLE ===== */
+    const navToggle = document.getElementById('nav-toggle');
+    const navMenu = document.getElementById('nav-menu');
+    navToggle.addEventListener('click', () => navMenu.classList.toggle('show'));
+
+    document.querySelectorAll('.nav__link').forEach(link => {
+      link.addEventListener('click', () => navMenu.classList.remove('show'));
+    });
+
+    /* ===== ACTIVE LINK ON SCROLL ===== */
+    const sections = document.querySelectorAll('section[id]');
+    window.addEventListener('scroll', () => {
+      const scrollY = window.scrollY;
+      sections.forEach(sec => {
+        const h = sec.offsetHeight, top = sec.offsetTop - 80;
+        const id = sec.getAttribute('id');
+        const el = document.querySelector('.nav__link[href="#' + id + '"]');
+        if (!el) return;
+        if (scrollY > top && scrollY <= top + h) el.classList.add('active-link');
+        else el.classList.remove('active-link');
+      });
+    });
+
+    /* ===== SKILL BAR ANIMATION ===== */
+    const skillsObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.querySelectorAll('.skills__fill').forEach(b => b.classList.add('animated'));
+          skillsObs.unobserve(e.target);
+        }
+      });
+    }, { threshold: .3 });
+    const skillsSection = document.getElementById('skills-bars');
+    if (skillsSection) skillsObs.observe(skillsSection);
+
+    /* ===== SCROLL REVEAL ===== */
+    const revealObs = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 80);
+          revealObs.unobserve(e.target);
+        }
+      });
+    }, { threshold: .12 });
+    document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+    /* ===== WORK FILTER ===== */
+    const tabs = document.querySelectorAll('.work__tab');
+    const items = document.querySelectorAll('.work__item');
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const filter = tab.dataset.filter;
+        items.forEach(item => {
+          if (filter === 'all' || item.dataset.cat === filter) {
+            item.style.display = 'block';
+          } else {
+            item.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    /* ===== CLOSE QUICK LINKS ON OUTSIDE CLICK ===== */
+    document.addEventListener('click', (e) => {
+      const popup = document.getElementById('quickLinks');
+      if (!e.target.closest('.quick-wrap')) popup.style.display = 'none';
+    });
+  </script>
+</body>
+
+</html>
